@@ -28,6 +28,7 @@ addBookToLibrary("Pick it Up", "Death", 80, true);
 const library = document.querySelector(".library");
 
 function libraryDisplay(){
+    library.textContent = "";
     for(const book of myLibrary){
         const div = document.createElement("div");
         div.classList.add("book-card");
@@ -41,7 +42,7 @@ function libraryDisplay(){
         const read = document.createElement("p");
         read.textContent = (book.read ? "Read" : "Not read yet");
 
-        div.append(title, author, pages, read)
+        div.append(title, author, pages, read);
 
         library.appendChild(div);
     }
@@ -64,4 +65,12 @@ const form = document.querySelector("form");
 
 form.addEventListener("submit", function(event){
     event.preventDefault();
+
+    const title = document.querySelector("#title").value;
+    const author = document.querySelector("#author").value;
+    const pages = document.querySelector("#pages").value;
+    const read = document.querySelector("#read").checked;
+
+    addBookToLibrary(title, author, pages, read);
+    libraryDisplay();
 });

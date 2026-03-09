@@ -73,4 +73,6 @@ form.addEventListener("submit", function(event){
 
     addBookToLibrary(title, author, pages, read);
     libraryDisplay();
+    dialog.close();
+    form.reset();
 });

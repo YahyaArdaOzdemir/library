@@ -11,7 +11,7 @@ function Book(title, author, pages, read) {
     this.pages = pages;
     this.read = read;
     this.info = function() {
-        return `The ${this.title} by ${this.author}, ${this.pages} pages, ${this.read}`;
+        return `The ${this.title} by ${this.author}, ${this.pages} pages, ` + (this.read ? "read" : "not read yet");
     };
 }
 
@@ -22,4 +22,19 @@ function addBookToLibrary(title, author, pages, read) {
     myLibrary.push(book);
 }
 
-addBookToLibrary("Hobbit", "Michael Jackson", 334, "not yet read");
+addBookToLibrary("Beat it", "Michael Jackson", 334, false);
+addBookToLibrary("Pick it Up", "Death", 80, true);
+
+const library = document.querySelector(".library");
+
+function libraryDisplay(){
+    for(const book of myLibrary){
+        const div = document.createElement("div");
+        div.classList.add("book-card");
+        
+        div.textContent = `${book.title} by ${book.author}`;
+
+        library.appendChild(div);
+    }
+}
+libraryDisplay();

@@ -38,3 +38,15 @@ function libraryDisplay(){
     }
 }
 libraryDisplay();
+
+const dialog = document.querySelector("dialog");
+const addBook = document.querySelector("#addBook");
+const nevermind = document.querySelector("#nevermind");
+
+addBook.addEventListener("click", () => {
+    dialog.showModal();
+});
+
+nevermind.addEventListener("click", () => {
+    dialog.close();
+});

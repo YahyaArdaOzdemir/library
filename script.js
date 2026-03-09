@@ -50,3 +50,11 @@ addBook.addEventListener("click", () => {
 nevermind.addEventListener("click", () => {
     dialog.close();
 });
+
+const submit = document.querySelector("#submit");
+
+submit.addEventListener("click", noSubmitting)
+
+function noSubmitting(event){
+    event.preventDefault();
+}

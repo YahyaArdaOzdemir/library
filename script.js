@@ -51,10 +51,8 @@ nevermind.addEventListener("click", () => {
     dialog.close();
 });
 
-const submit = document.querySelector("#submit");
+const form = document.querySelector("form");
 
-submit.addEventListener("click", noSubmitting)
-
-function noSubmitting(event){
+form.addEventListener("submit", function(event){
     event.preventDefault();
-}
+});

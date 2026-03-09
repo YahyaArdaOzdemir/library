@@ -31,8 +31,17 @@ function libraryDisplay(){
     for(const book of myLibrary){
         const div = document.createElement("div");
         div.classList.add("book-card");
-        
-        div.textContent = `${book.title} by ${book.author}`;
+
+        const title = document.createElement("h1");
+        title.textContent = book.title;
+        const author = document.createElement("h2");
+        author.textContent = "Written by: " + book.author;
+        const pages = document.createElement("h3");
+        pages.textContent = `${book.pages} pages`;
+        const read = document.createElement("p");
+        read.textContent = (book.read ? "Read" : "Not read yet");
+
+        div.append(title, author, pages, read)
 
         library.appendChild(div);
     }

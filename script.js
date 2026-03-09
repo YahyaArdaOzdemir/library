@@ -43,8 +43,12 @@ function libraryDisplay(){
         read.textContent = (book.read ? "Read" : "Not read yet");
 
         div.append(title, author, pages, read);
-
         library.appendChild(div);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.classList.add("delete-button");
+        deleteButton.textContent = "Remove Book";
+        div.appendChild(deleteButton);
     }
 }
 libraryDisplay();

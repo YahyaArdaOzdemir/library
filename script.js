@@ -15,6 +15,10 @@ function Book(title, author, pages, read) {
     };
 }
 
+Book.prototype.toggle = function(){
+    this.read = !this.read;
+};
+
 function addBookToLibrary(title, author, pages, read) {
 
     const book = new Book(title, author, pages, read);
@@ -59,6 +63,19 @@ function libraryDisplay(){
             libraryDisplay();
         });
         div.appendChild(deleteButton);
+
+        const readButton = document.createElement("button");
+        readButton.classList.add("read-button");
+        readButton.textContent = "Book Status";
+
+        readButton.addEventListener("click", () => {
+            
+            const choose = myLibrary.findIndex(book => book.id == div.dataset.id);
+
+            myLibrary[choose].toggle();
+            libraryDisplay();
+        });
+        div.appendChild(readButton);
     }
 }
 libraryDisplay();

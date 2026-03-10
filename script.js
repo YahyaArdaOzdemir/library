@@ -45,6 +45,8 @@ function libraryDisplay(){
         div.append(title, author, pages, read);
         library.appendChild(div);
 
+        div.dataset.id = book.id;
+        
         const deleteButton = document.createElement("button");
         deleteButton.classList.add("delete-button");
         deleteButton.textContent = "Remove Book";

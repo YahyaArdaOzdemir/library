@@ -46,10 +46,18 @@ function libraryDisplay(){
         library.appendChild(div);
 
         div.dataset.id = book.id;
-        
+
         const deleteButton = document.createElement("button");
         deleteButton.classList.add("delete-button");
         deleteButton.textContent = "Remove Book";
+
+        deleteButton.addEventListener("click", () => {
+            
+            myLibrary.splice(myLibrary.findIndex(function(book){
+                return book.id == div.dataset.id;
+            }), 1);
+            libraryDisplay();
+        });
         div.appendChild(deleteButton);
     }
 }
